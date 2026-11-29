@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10191d">
+  <title>Frostbound: The Hollow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Marcellus&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2310191d'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-size='38' fill='%23d8b67e'%3E%E2%9C%B3%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="Frostbound home"><span class="mark">✳</span><span>FROST<span class="wordmark-light">BOUND</span></span></a>
+      <div class="season"><span class="season-dot"></span> THE NORTHERN REACH <span class="season-divider">/</span> CHAPTER I</div>
+      <div class="top-actions"><span class="ping"><i></i> REALM ONLINE</span><button class="icon-button" id="soundToggle" aria-label="Toggle sound">♫</button><button class="icon-button" id="fullscreen" aria-label="Toggle fullscreen">⛶</button></div>
+    </header>
+
+    <section class="game-layout">
+      <section class="world-panel" aria-label="Game world">
+        <canvas id="world" aria-label="Playable snowy dungeon"></canvas>
+        <div class="world-vignette"></div>
+        <div class="world-topline"><div class="location"><span class="location-icon">⌖</span><div><b>THE HOLLOW</b><small>WHISPERING PINES · 04:17 AM</small></div></div><div class="objective-pill"><span class="objective-gem">◆</span><span id="objectiveText">THE HOLLOW STIRS</span></div></div>
+        <div class="toast" id="toast">A cold wind rolls through the pass…</div>
+        <div class="world-bottomline"><div class="zone-coords"><span class="coord-icon">⌁</span> FROSTFALL FRONTIER <span class="coord-sep">•</span> DANGER: <b>MODERATE</b></div><div class="combat-state" id="combatState"><span class="state-pulse"></span> <span id="stateText">A MOMENT OF QUIET</span></div></div>
+        <div class="start-screen" id="startScreen">
+          <div class="intro-copy"><div class="eyebrow"><span></span> A CO-OP SURVIVAL RPG <span></span></div><h1>THE COLD<br>REMEMBERS.</h1><p>Beyond the frozen pines, something ancient has awakened. Gather your company. Hold the line. Make it home.</p>
+            <div class="intro-meta"><span><b>6</b> HEROES</span><i></i><span><b>1</b> SHARED FATE</span><i></i><span>CO-OP READY</span></div>
+            <button class="primary-button" id="beginBtn"><span>ENTER THE HOLLOW</span><b>→</b></button><div class="button-note">YOUR COMPANY IS WAITING <span>✦</span></div>
+          </div>
+          <div class="intro-bottom"><span>✦ &nbsp; A NORTHERN SAGA</span><span>WASD MOVE &nbsp; · &nbsp; SPACE ATTACK &nbsp; · &nbsp; Q SKILL</span></div>
+        </div>
+        <div class="defeat-overlay hidden" id="resultOverlay"><div class="result-kicker">THE NORTHERN REACH</div><h2 id="resultTitle">THE HOLLOW IS QUIET</h2><p id="resultCopy">Your company held the line.</p><button class="primary-button" id="againBtn"><span>RETURN TO THE HOLLOW</span><b>↻</b></button></div>
+      </section>
+
+      <aside class="side-panel">
+        <div class="side-heading"><div><span class="eyebrow-small">YOUR COMPANY</span><h2>Six against<br>the dark.</h2></div><span class="party-count">06 <i>/ 06</i></span></div>
+        <div class="party-list" id="partyList"></div>
+        <div class="side-divider"></div>
+        <section class="quest-card"><div class="quest-top"><span class="eyebrow-small">ACTIVE EXPEDITION</span><span class="quest-mark">✦</span></div><h3>Echoes beneath<br>the ice</h3><p>Silence the corrupted shrine before the blizzard takes the valley.</p><div class="quest-progress"><div class="progress-label"><span>SHRINE PURIFICATION</span><b id="progressLabel">0 / 3</b></div><div class="progress-track"><i id="progressBar"></i></div></div><div class="reward-line"><span>✧ &nbsp; EXPEDITION REWARD</span><b>240 <small>✦</small></b></div></section>
+        <div class="supply-row"><div class="supply-icon">◈</div><div><span class="eyebrow-small">FIELD RATIONS</span><b>3 <small>/ 3</small></b></div><button id="rationBtn" title="Use a field ration (E)">USE <kbd>E</kbd></button></div>
+        <div class="team-note"><span>✦</span><p><b>COMPANY BONUS</b><br>United in the cold <em>+12% resilience</em></p></div>
+      </aside>
+    </section>
+
+    <footer class="bottom-bar">
+      <div class="player-status"><div class="player-crest">ᚠ</div><div class="player-details"><div class="player-name">EIRIK <span>THE WAYFARER</span></div><div class="level-line"><span>LVL 08</span><div class="xp-track"><i></i></div><small>72%</small></div></div></div>
+      <div class="vitals"><div class="vital health"><span>♥</span><div><div class="vital-label"><b>VITALITY</b><small id="healthNum">100 / 100</small></div><div class="vital-track"><i id="healthBar"></i></div></div></div><div class="vital stamina"><span>◈</span><div><div class="vital-label"><b>STAMINA</b><small id="staminaNum">100 / 100</small></div><div class="vital-track"><i id="staminaBar"></i></div></div></div></div>
+      <div class="action-area"><div class="weapon-label"><span>YOUR WEAPON</span><b id="weaponName">FROSTBOUND GREATSWORD</b></div><div class="actions"><button class="action-key" id="attackBtn"><kbd>SPACE</kbd><span class="action-symbol">⚔</span><span>STRIKE</span></button><button class="action-key skill" id="skillBtn"><kbd>Q</kbd><span class="action-symbol">✷</span><span id="skillName">FROST CLEAVE</span></button><button class="action-key" id="dodgeBtn"><kbd>SHIFT</kbd><span class="action-symbol">➤</span><span>DODGE</span></button></div></div>
+      <div class="controls-hint"><span>WASD</span> MOVE <i>·</i> <span>CLICK</span> TARGET</div>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
